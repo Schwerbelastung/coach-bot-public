@@ -1,0 +1,35 @@
+# Secrets & runtime data (live only on the runtime machine, never committed)
+.env
+logs/
+transcripts/
+state/
+
+# Personal snapshot + private persona overrides (kept in Dropbox, never published).
+# personal-backup/ is a full mirror of the personal version of every file (fetch to restore wording);
+# the bot reads your real personas from personal-backup/prompts via COACH_PROMPT_DIR while the tracked
+# prompts/ ship generic templates. See README "Personalizing & publishing".
+personal-backup/
+
+# Local Claude Code settings (machine-specific; not for a public repo)
+.claude/
+
+# Local dev aid
+_smoke_offline.py
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# OS cruft
+.DS_Store
+Thumbs.db
+
+# Atomic-write temp artifacts (editors leave these behind on Dropbox-synced Windows)
+*.tmp
+*.tmp.*
+
+# Process logs (launchd stdout/stderr)
+*.log

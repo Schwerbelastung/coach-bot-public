@@ -1,0 +1,6 @@
+# coach-bot dependencies
+python-telegram-bot[job-queue]>=21.0
+anthropic>=0.40
+python-dotenv>=1.0
+# IANA timezone database — required on Windows (and any host without a system tz db)
+tzdata>=2024.1

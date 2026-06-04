@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.coach-bot</string>
+
+    <!-- Replace USERNAME with your Mac short username (output of `whoami`). -->
+    <key>ProgramArguments</key>
+    <array>
+        <string>/Users/USERNAME/coach-bot/venv/bin/python</string>
+        <string>/Users/USERNAME/coach-bot/bot.py</string>
+    </array>
+
+    <key>WorkingDirectory</key>
+    <string>/Users/USERNAME/coach-bot</string>
+
+    <!-- Start at login and restart if it ever exits or crashes. -->
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <true/>
+
+    <!-- Don't hammer-restart on a misconfig crash loop. -->
+    <key>ThrottleInterval</key>
+    <integer>15</integer>
+
+    <key>StandardOutPath</key>
+    <string>/Users/USERNAME/coach-bot/coach-bot.out.log</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/USERNAME/coach-bot/coach-bot.err.log</string>
+
+    <key>ProcessType</key>
+    <string>Background</string>
+</dict>
+</plist>
