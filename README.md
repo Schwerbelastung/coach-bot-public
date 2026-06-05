@@ -159,39 +159,6 @@ launchctl kickstart -k gui/$(id -u)/com.coach-bot    # restart to load the new c
 ```
 **Stop the service entirely:** `launchctl bootout gui/$(id -u)/com.coach-bot`.
 
-## Personalizing & publishing
-The tracked files ship **generic templates** so the repo can be public. Your own voice and habits live
-in your `.env` and a gitignored folder — nothing personal needs to be committed.
-
-**Make it your own** (all optional; sensible defaults work out of the box):
-- **Personas** — the coach's voice lives in `prompts/*.md` (evening / morning / weekly / accountability)
-  and the `*_openers.md` rotation pools. Either edit them in place, or keep a *private* set: copy them to
-  a gitignored folder and point the bot at it with `COACH_PROMPT_DIR` (e.g. `COACH_PROMPT_DIR=personal-backup/prompts`).
-  They're read fresh every turn — no restart needed.
-- **Timezone** — set `COACH_TIMEZONE` to your IANA zone (e.g. `Europe/London`); default is `UTC`.
-- **Keystone habits** — the cadence nudges default to generic `strength` + `deep work`. Tailor them by
-  editing `config.KEYSTONES`, or set `COACH_KEYSTONES` in `.env` to a JSON array of the same shape (it
-  overrides the list, keeping your personal habits out of a public repo).
-- **Schedule, models, leads, etc.** — every knob is an optional `.env` override; see `.env.example`.
-
-**Keeping personal data private.** These are gitignored and never published: `.env` (secrets),
-`logs/` · `transcripts/` · `state/` (your actual data), and `personal-backup/` — a full local mirror of
-your personal version of every file (kept in sync via your own backup, e.g. Dropbox). Point
-`COACH_PROMPT_DIR` at `personal-backup/prompts` and your live bot runs *your* personas while the repo
-ships generic ones.
-
-**Publishing the repo.** Genericizing the current files does **not** scrub your personal data from past
-git history. For a clean public release, publish a **fresh repo with no history** rather than flipping
-this one public. Build it from a `git clone`, which copies only the tracked (generic) files — never
-`personal-backup/`, `.env`, `logs/`, etc.:
-```sh
-git clone /path/to/this/repo coach-bot-public   # tracked files only — no personal data
-cd coach-bot-public
-rm -rf .git && git init && git add -A && git commit -m "Initial public release"
-# then publish coach-bot-public to a new, empty GitHub repo (GitHub Desktop: Add → Publish)
-```
-Keep this repo private as your working copy (with full history + `personal-backup/`).
-
 ## Offline check
 `python _smoke_offline.py` runs a no-network, no-secrets sanity check of the storage + parsing logic
 (this file is a local dev aid and is gitignored — copy it from your working tree if you want it).
