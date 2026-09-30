@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy policy — Coach-bot email review</title>
+<style>
+  body { max-width: 42rem; margin: 3rem auto; padding: 0 1.25rem; font: 16px/1.6 system-ui, sans-serif; color: #1a1a1a; }
+  h1 { font-size: 1.6rem; margin-bottom: .25rem; }
+  h2 { font-size: 1.1rem; margin-top: 2rem; }
+  .sub { color: #555; margin-top: 0; }
+  a { color: #0b5cad; }
+  footer { margin-top: 2.5rem; border-top: 1px solid #ddd; padding-top: 1rem; font-size: .9rem; color: #555; }
+</style>
+<h1>Privacy policy</h1>
+<p class="sub">Coach-bot email review · last updated 30 September 2026</p>
+
+<p>This application is a personal tool with a single user: its author. It is not offered to, sold
+to, or usable by anyone else. This policy describes how it handles Google user data.</p>
+
+<h2>What it accesses</h2>
+<p>With the author's explicit authorization, the application reads messages from the author's own
+Gmail accounts using the <code>gmail.readonly</code> scope. It reads message headers, dates, labels,
+and message text in order to judge which conversations are still awaiting a reply. Attachments are
+not downloaded. The application never sends, archives, deletes, or marks messages as read, and it
+holds no write access of any kind.</p>
+
+<h2>Where the data goes</h2>
+<p>Copies of recent messages are stored locally on one personal computer owned by the author. They
+are not uploaded to any hosting provider, database, or analytics service operated by the author,
+and there is no server component.</p>
+<p>Two third-party services necessarily see some of this content, and both act only on the author's
+own instruction and on the author's own accounts:</p>
+<ul>
+  <li><strong>Anthropic (Claude).</strong> The daily review is performed by Claude, running under
+  the author's personal subscription. Message content included in a review is processed by Anthropic
+  as part of providing that service.</li>
+  <li><strong>Telegram.</strong> The resulting summary — typically sender, subject, age and a short
+  reason — is delivered to the author's own private Telegram chat, and therefore passes through
+  Telegram's infrastructure.</li>
+</ul>
+
+<h2>What is not done with it</h2>
+<p>Google user data obtained through this application is not sold, rented, or transferred to any
+other party; not used for advertising, profiling, or marketing; not used to train machine-learning
+models; and not made available to any human being other than the author.</p>
+
+<h2>Retention</h2>
+<p>Local copies of messages and their derived reminders are retained for 30 days and then deleted
+automatically. Authorization can be revoked at any time from the Google Account permissions page,
+after which the application can no longer read any mail; deleting the local storage directory
+removes every remaining copy.</p>
+
+<h2>Limited Use</h2>
+<p>This application's use and transfer of information received from Google APIs to any other app
+adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google
+API Services User Data Policy</a>, including the Limited Use requirements.</p>
+
+<h2>Contact</h2>
+<p>Questions about this policy can be raised as an issue at
+<a href="https://github.com/Schwerbelastung/coach-bot-public">github.com/Schwerbelastung/coach-bot-public</a>.</p>
+
+<footer><a href="index.html">Home</a> · <a href="terms.html">Terms of service</a></footer>
